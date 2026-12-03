@@ -66,7 +66,7 @@ describe("Colab kit alias coverage", () => {
     const aliasesByKit = new Map<string, Set<string>>();
     const importFailures: string[] = [];
 
-    expect(catalog.kits).toHaveLength(51);
+    expect(catalog.kits).toHaveLength(52);
     for (const kit of catalog.kits) {
       const kitAliases = aliasesByKit.get(kit.name) ?? new Set<string>();
       aliasesByKit.set(kit.name, kitAliases);
@@ -117,7 +117,7 @@ describe("Colab kit alias coverage", () => {
       width: 43,
       height: 43,
     });
-    expect(withoutPrompt).toEqual(["birefnet", "seedvr2"]);
+    expect(withoutPrompt).toEqual(["ben3", "birefnet", "seedvr2"]);
     expect(summary.prompt).toBeGreaterThanOrEqual(34);
     expect(summary.steps).toBeGreaterThanOrEqual(30);
     expect(summary.cfg).toBeGreaterThanOrEqual(30);

@@ -186,11 +186,13 @@ describe("ColabCatalogSchema", () => {
           gpu: { minimum: "T4", recommended: "T4" },
           summary: "Fast image generation starter kit.",
           setup_file: "01_setup.py",
-          workflows: [
-            { name: "z_image_turbo", file: "z_image_turbo.json", task: "text_to_image" },
-          ],
+          workflows: [{ name: "z_image_turbo", file: "z_image_turbo.json", task: "text_to_image" }],
           assets: [
-            { file: "z_image_turbo_bf16.safetensors", dir: "models/diffusion_models", size_gb: 12.2 },
+            {
+              file: "z_image_turbo_bf16.safetensors",
+              dir: "models/diffusion_models",
+              size_gb: 12.2,
+            },
             { file: "ae.safetensors", dir: "models/vae" },
           ],
           setup_minutes: 9,
@@ -445,13 +447,18 @@ describe("buildColabSuggestPayload", () => {
     expect(payload.suggestions.map((item) => item.kit)).toContain("wan22");
   });
 
-  it("suggests BiRefNet for explicit background removal goals", async () => {
+  it("suggests the background removal kits for explicit background removal goals", async () => {
     const catalog = await loadColabCatalogFile(catalogPath);
     const payload = buildColabSuggestPayload(catalog, {
       goal: "remove background from an image on a T4",
     });
 
     expect(payload.suggestions[0]).toMatchObject({
+      kit: "ben3",
+      workflow: "ben3_remove_background",
+      task: "remove_background",
+    });
+    expect(payload.suggestions[1]).toMatchObject({
       kit: "birefnet",
       workflow: "birefnet_remove_background",
       task: "remove_background",

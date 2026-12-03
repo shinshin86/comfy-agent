@@ -64,12 +64,12 @@ const inferFixtureObjectInfo = (raw: unknown): WorkflowObjectInfo => {
 };
 
 describe("Colab kit seed targets", () => {
-  it("applies --seed to imported presets for at least 38 of 51 kits", async () => {
+  it("applies --seed to imported presets for at least 38 of 52 kits", async () => {
     const catalog = await loadColabCatalogFile(catalogPath);
     const supportedKits = new Set<string>();
     const importFailures: string[] = [];
 
-    expect(catalog.kits).toHaveLength(51);
+    expect(catalog.kits).toHaveLength(52);
     for (const kit of catalog.kits) {
       for (const workflowEntry of kit.workflows) {
         const relativePath = path.posix.join(kit.path, workflowEntry.file);
@@ -112,7 +112,7 @@ describe("Colab kit seed targets", () => {
     const kitsWithoutSeed = catalog.kits
       .filter((kit) => !supportedKits.has(kit.name))
       .map((kit) => kit.name);
-    // BiRefNet performs deterministic background removal and has no sampling seed input.
-    expect(kitsWithoutSeed).toEqual(["birefnet"]);
+    // Background removal is deterministic and has no sampling seed input.
+    expect(kitsWithoutSeed).toEqual(["ben3", "birefnet"]);
   });
 });

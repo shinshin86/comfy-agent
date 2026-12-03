@@ -235,6 +235,33 @@ kits:
         size_gb: 0.4
     setup_minutes: 4
     composable: true
+  - name: ben3
+    path: ben3/
+    status: verified
+    tasks: [remove_background]
+    outputs: [image]
+    gpu:
+      minimum: T4
+      recommended: T4
+      verified: [T4]
+    summary: BEN3 foreground extraction with transparent PNG output (third-party ComfyUI-BEN3 node).
+    setup_file: 01_setup.py
+    aliases: [BEN3, Background Erase Network]
+    license_notes:
+      - MIT code and generator; the weights include DINOv3-derived parameters under the DINOv3 License (redistribution conditions, no military or trade-control-restricted use). Review upstream terms before use.
+    tags: [image, background_removal, segmentation, transparency]
+    workflows:
+      - name: ben3_remove_background
+        file: ben3_remove_background.json
+        task: remove_background
+        speed: fast
+        quality: high
+    assets:
+      - file: ben3_fp16.safetensors
+        dir: models/background_removal
+        size_gb: 0.232253756
+    setup_minutes: 4
+    composable: true
   - name: flux1
     path: flux1/
     status: verified

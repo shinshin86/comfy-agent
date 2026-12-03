@@ -100,6 +100,7 @@ comfy-agent run z_image_turbo --prompt "a cat riding a bicycle"
 | 画像 | [`ideogram4/`](./scripts/colab/ideogram4/) | 検証済み | L4 | Ideogram 4.0 文字描画に強い画像生成 |
 | 画像 | [`sd35/`](./scripts/colab/sd35/) | 検証済み | L4 | Stable Diffusion 3.5 Large 画像生成 |
 | 画像 | [`birefnet/`](./scripts/colab/birefnet/) | 検証済み | T4 | BiRefNet 背景除去・透過PNG |
+| 画像 | [`ben3/`](./scripts/colab/ben3/) | 検証済み | T4 | BEN3 背景除去・透過PNG |
 | 画像 | [`seedvr2/`](./scripts/colab/seedvr2/) | 検証済み | L4 | SeedVR2 高解像度化・修復 |
 | 動画 | [`wan21/`](./scripts/colab/wan21/) | 一部検証 | T4 | Wan 2.1 1.3B / 14B テキスト→動画 |
 | 動画 | [`wan22/`](./scripts/colab/wan22/) | 一部検証 | A100 | Wan 2.2 TI2V 5B / T2V 14B |

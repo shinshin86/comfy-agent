@@ -8,8 +8,8 @@ in `.mcp.json` at the repo root.
 
 ## Per-model starter kits
 
-The machine-readable catalog currently contains **50 kits**: 35 verified,
-8 partial, and 7 starter kits. The per-workflow notes below preserve more
+The machine-readable catalog currently contains **52 kits**: 36 verified,
+8 partial, and 8 starter kits. The per-workflow notes below preserve more
 specific verification details where a kit contains multiple variants.
 
 | Kit | Status | GPU | Notes |
@@ -40,6 +40,7 @@ specific verification details where a kit contains multiple variants.
 | [`./ideogram4/`](./ideogram4/) | Verified E2E (A100, fp8) | A100 (L4+ w/ offload) | Ideogram 4.0 fp8 day-0 (asymmetric CFG, dual diffusion models, non-commercial) |
 | [`./krea2/`](./krea2/) | Verified E2E | L4+ | Krea 2 Turbo fp8 (8-step distilled, native ComfyUI 0.25.0+, Qwen-Image stack; community license) |
 | [`./birefnet/`](./birefnet/) | Verified E2E | T4+ | BiRefNet foreground extraction and transparent PNG output |
+| [`./ben3/`](./ben3/) | Verified E2E (T4) | T4+ | BEN3 foreground extraction and transparent PNG output (third-party node, FP16 weights 0.23 GB; MIT + DINOv3 License) |
 | [`./seedvr2/`](./seedvr2/) | Verified E2E | L4+ | SeedVR2 3B Int8 one-step image upscaling and restoration |
 | [`./wan21/`](./wan21/) | 1.3B verified E2E; 14B starter | T4 (1.3B) / L4+ (14B) | Wan 2.1 T2V (1.3B fp16, 14B fp8_scaled) |
 | [`./wan22/`](./wan22/) | TI2V 5B verified E2E; T2V 14B starter | A100 | Wan 2.2 video |
