@@ -29,7 +29,7 @@ agent? See [For AI agents](#for-ai-agents).
 
 ## Why comfy-agent
 
-- **Verified environment catalog** — [50 kits](./scripts/colab/README.md) expose
+- **Verified environment catalog** — [52 kits](./scripts/colab/README.md) expose
   GPU, download size, setup time, license, and E2E evidence as machine-readable data.
 - **Artifacts and instructions stay local** — presets, outputs, recipes, and jobs
   survive server resets; [`connect`](./docs/cli-reference.md#connect) absorbs volatile URLs.
@@ -101,6 +101,7 @@ comfy-agent run z_image_turbo --prompt "a cat riding a bicycle"
 | Image | [`ideogram4/`](./scripts/colab/ideogram4/)                                 | Verified | L4          | Ideogram 4.0 text-to-image with strong text rendering |
 | Image | [`sd35/`](./scripts/colab/sd35/)                                           | Verified | L4          | Stable Diffusion 3.5 Large text-to-image              |
 | Image | [`birefnet/`](./scripts/colab/birefnet/)                                   | Verified | T4          | BiRefNet background removal / transparent PNG         |
+| Image | [`ben3/`](./scripts/colab/ben3/)                                           | Verified | T4          | BEN3 background removal / transparent PNG             |
 | Image | [`seedvr2/`](./scripts/colab/seedvr2/)                                     | Verified | L4          | SeedVR2 image upscaling and restoration               |
 | Video | [`wan21/`](./scripts/colab/wan21/)                                         | Partial  | T4          | Wan 2.1 1.3B / 14B text-to-video                      |
 | Video | [`wan22/`](./scripts/colab/wan22/)                                         | Partial  | A100        | Wan 2.2 TI2V 5B / T2V 14B                             |

@@ -1,0 +1,35 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "input.png"
+    }
+  },
+  "2": {
+    "class_type": "BEN3ModelLoader",
+    "inputs": {
+      "model_name": "ben3_fp16.safetensors",
+      "precision": "auto",
+      "image_size": 1024
+    }
+  },
+  "3": {
+    "class_type": "BEN3RemoveBackground",
+    "inputs": {
+      "ben3_model": ["2", 0],
+      "images": ["1", 0],
+      "batch_size": 4,
+      "background": "transparent",
+      "custom_color_hex": "#00FF00",
+      "invert_mask": false,
+      "keep_model_loaded": true
+    }
+  },
+  "4": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "ben3/cutout",
+      "images": ["3", 0]
+    }
+  }
+}
